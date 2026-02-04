@@ -1,0 +1,19 @@
+# Directory paths
+RTL_DIR = ../rtl
+SIM_DIR = obj_dir
+TOP_MODULE = stopwatch_top
+
+all: compile run
+
+compile:
+	verilator -Wall --cc $(RTL_DIR)/$(TOP_MODULE).v \
+	--exe main.cpp \
+	-I$(RTL_DIR) \
+	--prefix V$(TOP_MODULE)
+	$(MAKE) -C $(SIM_DIR) -f V$(TOP_MODULE).mk
+
+run:
+	./$(SIM_DIR)/V$(TOP_MODULE)
+
+clean:
+	rm -rf $(SIM_DIR) waveform.vcd
